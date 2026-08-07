@@ -10,7 +10,7 @@ import requests
 BOT_TOKEN = "8596349324:AAHWqKO9zVuje7i8u-XKJq82ELbi7Hi3dgc"
 CHAT_IDS = [
     "-5042151496",
-    "PUT_NEW_GROUP_CHAT_ID_HERE",
+    "-5341695224",
 ]
 
 HEADFUL = True
