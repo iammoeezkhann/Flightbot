@@ -7,11 +7,11 @@ import requests
 # --------------------------------------------------
 # Telegram credentials
 # --------------------------------------------------
-BOT_TOKENS = [
-    "8596349324:AAHWqKO9zVuje7i8u-XKJq82ELbi7Hi3dgc",
-    "8864548139:AAH3tCSzfOQLmSzBGzzFdsEMJ5FY3DBsZj0",
+BOT_TOKEN = "8596349324:AAHWqKO9zVuje7i8u-XKJq82ELbi7Hi3dgc"
+CHAT_IDS = [
+    "-5042151496",
+    "PUT_NEW_GROUP_CHAT_ID_HERE",
 ]
-CHAT_ID = "-5042151496"
 
 HEADFUL = True
 MAX_RETRIES = 3
@@ -30,11 +30,11 @@ RUN_TIMES = [
 # Helpers
 # --------------------------------------------------
 def send_telegram(msg: str):
-    for bot_token in BOT_TOKENS:
+    for chat_id in CHAT_IDS:
         try:
             requests.post(
-                f"https://api.telegram.org/bot{bot_token}/sendMessage",
-                json={"chat_id": CHAT_ID, "text": msg},
+                f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
+                json={"chat_id": chat_id, "text": msg},
                 timeout=10
             )
         except Exception as e:
