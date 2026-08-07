@@ -7,7 +7,10 @@ import requests
 # --------------------------------------------------
 # Telegram credentials
 # --------------------------------------------------
-BOT_TOKEN = "8596349324:AAHWqKO9zVuje7i8u-XKJq82ELbi7Hi3dgc"
+BOT_TOKENS = [
+    "8596349324:AAHWqKO9zVuje7i8u-XKJq82ELbi7Hi3dgc",
+    "8864548139:AAH3tCSzfOQLmSzBGzzFdsEMJ5FY3DBsZj0",
+]
 CHAT_ID = "-5042151496"
 
 HEADFUL = True
@@ -27,14 +30,15 @@ RUN_TIMES = [
 # Helpers
 # --------------------------------------------------
 def send_telegram(msg: str):
-    try:
-        requests.post(
-            f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-            json={"chat_id": CHAT_ID, "text": msg},
-            timeout=10
-        )
-    except Exception as e:
-        print("Telegram error:", e)
+    for bot_token in BOT_TOKENS:
+        try:
+            requests.post(
+                f"https://api.telegram.org/bot{bot_token}/sendMessage",
+                json={"chat_id": CHAT_ID, "text": msg},
+                timeout=10
+            )
+        except Exception as e:
+            print("Telegram error:", e)
 
 
 async def human_type(page, selector, text, delay=0.12):
